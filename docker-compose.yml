@@ -1,26 +1,31 @@
-name: serverless-orchestratorf5fe
+name: serverless-orchestratorf611
 
 services:
-  orchestrator:
-    working_dir: /usr/src
-    build:
-      context: .
-      dockerfile:  Dockerfile.dev
+    orchestrator:
+        working_dir: /usr/src
+        build:
+            context: .
+            dockerfile: Dockerfile.dev
+        ports:
+            - '8086:8086'
+        networks:
+            - serverless-network
+        develop:
+            watch:
+                # sync static content
+                - path: ./templates/
+                  action: sync
+                  target: /usr/src/templates
+                  ignore:
+                      - node_modules/
 
-    develop:
-      watch: 
-        # sync static content
-        - path: ./app/
-          action: sync
-          target: /usr/src/app
-          ignore:
-            - node_modules/
+        environment:
+            - HOST_FUNCTION_REGISTRY_PATH=d:/MIU/25F-Y4S1/Distributed/Project/function_registry
 
-    environment:
-      - HOST_FUNCTION_REGISTRY_PATH=d:/MIU/25F-Y4S1/Distributed/Project/function_registry
-      
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-      - ./function_registry:/usr/src/function_registry
+        volumes:
+            - /var/run/docker.sock:/var/run/docker.sock
+            - ./function_registry:/usr/src/function_registry
 
-    
+networks:
+    serverless-network:
+        driver: bridge
