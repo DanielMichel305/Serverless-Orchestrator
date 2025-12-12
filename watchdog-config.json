@@ -1,0 +1,4 @@
+{
+    "nodeTemplateFolder": "./templates/runtimes/nodejs/",
+    "functionRegistryLocation": "/usr/src/function_registry"
+}
